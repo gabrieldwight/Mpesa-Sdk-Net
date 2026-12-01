@@ -363,6 +363,77 @@ DynamicMpesaQR dynamicMpesaQR = new DynamicMpesaQR(qrVersion: "01",
 DynamicMpesaQRResponse dynamicMpesaQRResponse = await _mpesaClient.GenerateDynamicMpesaQRAsync(dynamicMpesaQR, accessToken);
 ```
 
+## Additional Supported Requests
+Create each request DTO with the values required by its request model before calling the method.
+
+### B2B and B2C Requests
+```c#
+var expressCheckoutResponse = await _mpesaClient.B2BExpressCheckoutAsync(b2BExpressCheckoutRequest, accesstoken);
+var payBillResponse = await _mpesaClient.BusinessPayBillAsync(businessPayBillRequest, accesstoken);
+var buyGoodsResponse = await _mpesaClient.BusinessBuyGoodsAsync(businessBuyGoodsRequest, accesstoken);
+var accountTopUpResponse = await _mpesaClient.B2CAccountTopUpAsync(b2CAccountTopUpRequest, accesstoken);
+var pochiResponse = await _mpesaClient.BusinessToPochiAsync(businessToPochiRequest, accesstoken);
+```
+
+### Bill Manager Requests
+```c#
+var onboardingResponse = await _mpesaClient.BillManagerOnboardingAsync(billManagerOnboardingRequest, accesstoken);
+var singleInvoiceResponse = await _mpesaClient.BillManagerSingleInvoiceAsync(billManagerInvoicingRequest, accesstoken);
+var bulkInvoiceResponse = await _mpesaClient.BillManagerBulkInvoiceAsync(billManagerInvoicingRequests, accesstoken);
+var reconciliationResponse = await _mpesaClient.BillManagerPaymentReconcilliationAsync(billManagerPaymentReconcilliationRequest, accesstoken);
+var updateInvoiceResponse = await _mpesaClient.BillManagerUpdateInvoiceAsync(billManagerInvoicingRequest, accesstoken);
+```
+
+### Other Payment Requests
+```c#
+var ratibaResponse = await _mpesaClient.MpesaRatibaAsync(standingOrderRequest, accesstoken);
+var taxRemittanceResponse = await _mpesaClient.RemitTaxAsync(taxRemittanceRequest, accesstoken);
+var swapResponse = await _mpesaClient.SwapAsync(swapRequest, accesstoken);
+var imsiResponse = await _mpesaClient.IMSIAsync(imsiRequest, accesstoken);
+```
+
+### SIM Management Requests
+```c#
+var simsResponse = await _mpesaClient.GetAllSimsAsync(simRequest, accesstoken);
+var lifecycleResponse = await _mpesaClient.QueryLifeCycleStatusAsync(customerQueryBaseRequest, accesstoken);
+var customerInfoResponse = await _mpesaClient.QueryCustomerInfoAsync(customerQueryBaseRequest, accesstoken);
+var activationResponse = await _mpesaClient.SimActivationAsync(customerQueryBaseRequest, accesstoken);
+var trendsResponse = await _mpesaClient.GetActivationTrendsAsync(customerQueryBaseRequest, accesstoken);
+var renameResponse = await _mpesaClient.RenameAssetAsync(customerQueryBaseRequest, accesstoken);
+var subscriberResponse = await _mpesaClient.SuspendOrUnsuspendSubscriberAsync(customerQueryBaseRequest, accesstoken);
+```
+
+### Messaging Requests
+```c#
+var searchResponse = await _mpesaClient.SearchMessageAsync(messageBaseRequest, accesstoken);
+var filterResponse = await _mpesaClient.FilterMessageAsync(filterMessageRequest, accesstoken);
+var allMessagesResponse = await _mpesaClient.GetAllMessagesAsync(getAllMessageRequest, accesstoken);
+var sendMessageResponse = await _mpesaClient.SendSingleMessageAsync(sendMessageRequest, accesstoken);
+var deleteThreadResponse = await _mpesaClient.DeleteMessageThreadAsync(customerQueryBaseRequest, accesstoken);
+var deleteMessageResponse = await _mpesaClient.DeleteMessageAsync(deleteMessageRequest, accesstoken);
+```
+
+### Lipa Na Bonga Requests
+```c#
+var pointsResponse = await _mpesaClient.CalculatePointsAsync(lipaNaBongaCalculateRequest, accesstoken);
+var redemptionResponse = await _mpesaClient.RedeemPointsAsync(lipaNaBongaRedeemRequest, accesstoken);
+```
+
+### Validation and Hakikisha Requests
+```c#
+var b2bHakikishaResponse = await _mpesaClient.B2BHakikishaAsync(b2BHakikishaRequest, accesstoken);
+var c2bHakikishaResponse = await _mpesaClient.C2BHakikishaAsync(c2BHakikishaRequest, accesstoken);
+var mobileValidationResponse = await _mpesaClient.ValidateMobileNumberAsync(mobileNumberValidationRequest, accesstoken);
+var numberAgeResponse = await _mpesaClient.GetPhoneNumberAgeAsync(phoneNumberAgeRequest, accesstoken);
+```
+
+### Mobile Data Bundle Requests
+```c#
+var bundleOffersResponse = await _mpesaClient.GetBundleFetchResponseAsync(bundleFetchRequest, accesstoken);
+var bundlePurchaseResponse = await _mpesaClient.GetBundleOfferPurchaseResponseAsync(bundleOfferPurchaseRequest, accesstoken);
+var bundleStatusResponse = await _mpesaClient.GetBundleCheckStatusResponseAsync(bundleCheckStatusRequest, accesstoken);
+```
+
 ## Error handling
 MpesaClient Throws ```MpesaApiException``` whenever A 200 status code is not returned. It is your role as the developer to catch
 the exception and continue processing in your aplication. Snippet below shows how you can catch the MpesaApiException.
