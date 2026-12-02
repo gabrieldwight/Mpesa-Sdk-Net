@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Controls.UserDialogs.Maui;
 using MpesaMaui.Models;
 using MpesaMaui.Navigation;
+using MpesaMaui.Views;
 using MpesaSdk;
 using MpesaSdk.Dtos;
 using MpesaSdk.Exceptions;
@@ -96,6 +97,9 @@ namespace MpesaMaui.ViewModels
 				});
 			}
 		}
+
+		[RelayCommand]
+		private Task OpenC2BAsync() => NavigationService.NavigateToAsync(nameof(C2BPaymentPage));
 
 		// To-Do refresh access token after every one hour
 		private async Task<string> RetrieveAccessToken()

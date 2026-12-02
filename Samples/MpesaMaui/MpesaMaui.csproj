@@ -91,6 +91,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <MauiXaml Update="Views\C2BPaymentPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\MpesaPushStkPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

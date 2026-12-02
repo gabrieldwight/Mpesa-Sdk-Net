@@ -72,14 +72,14 @@
                    FontAttributes="Bold"
                    Margin="8,4,8,0" />
             <Button Text="Initiate Mpesa Payment"
-                    TextTransform="None"
-                    Command="{Binding SendMpesaStkCommand}"
-                    TextColor="White"
-                    FontSize="13"
-                    FontAttributes="Bold"
-                    CornerRadius="30"
-                    Margin="8,8,8,0"
-                    Padding="20,19">
+                     TextTransform="None"
+                     Command="{Binding SendMpesaStkCommand}"
+                     TextColor="White"
+                     FontSize="13"
+                     FontAttributes="Bold"
+                     CornerRadius="30"
+                     Margin="8,8,8,0"
+                     Padding="20,19">
                 <VisualStateManager.VisualStateGroups>
                     <VisualStateGroupList>
                         <VisualStateGroup x:Name="CommonStates">
@@ -99,11 +99,14 @@
                     </VisualStateGroupList>
                 </VisualStateManager.VisualStateGroups>
             </Button>
-            <ActivityIndicator Color="Blue"
-                               Margin="0,8"
-                               HorizontalOptions="Center"
-                               VerticalOptions="Center"
-                               IsRunning="{Binding SendMpesaStkCommand.IsRunning}" />
+            <Button Text="Open C2B Sandbox Simulation"
+                    Command="{Binding OpenC2BCommand}"
+                    Margin="8,8,8,0" />
+             <ActivityIndicator Color="Blue"
+                                Margin="0,8"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                IsRunning="{Binding SendMpesaStkCommand.IsRunning}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

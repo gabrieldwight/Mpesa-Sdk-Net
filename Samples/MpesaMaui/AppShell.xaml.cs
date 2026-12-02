@@ -27,6 +27,7 @@ namespace MpesaMaui
 
 		private static void InitializeRouting()
 		{
+			Routing.RegisterRoute(nameof(C2BPaymentPage), typeof(C2BPaymentPage));
 			Routing.RegisterRoute(nameof(MpesaResultsPage), typeof(MpesaResultsPage));
 		}
 	}

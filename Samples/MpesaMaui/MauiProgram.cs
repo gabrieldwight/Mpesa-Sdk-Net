@@ -73,6 +73,7 @@ namespace MpesaMaui
 		public static MauiAppBuilder RegisterViewModels(this MauiAppBuilder mauiAppBuilder)
 		{
 			mauiAppBuilder.Services.AddTransient<MpesaPushStkViewModel>();
+			mauiAppBuilder.Services.AddTransient<C2BPaymentViewModel>();
 			mauiAppBuilder.Services.AddTransient<MpesaResultsViewModel>();
 
 			return mauiAppBuilder;
@@ -81,6 +82,7 @@ namespace MpesaMaui
 		public static MauiAppBuilder RegisterViews(this MauiAppBuilder mauiAppBuilder)
 		{
 			mauiAppBuilder.Services.AddTransient<MpesaPushStkPage>();
+			mauiAppBuilder.Services.AddTransient<C2BPaymentPage>();
 			mauiAppBuilder.Services.AddTransient<MpesaResultsPage>();
 
 			return mauiAppBuilder;
