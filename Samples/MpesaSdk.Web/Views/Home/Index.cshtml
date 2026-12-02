@@ -3,6 +3,26 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Sample for testing Lipa Na Mpesa Online.</p>
+    <h1 class="display-4">M-Pesa Daraja sample</h1>
+    <p>Use the sandbox flows below to exercise the SDK without sending live payments.</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <h2>Payment simulations</h2>
+        <ul>
+            <li><a asp-controller="Home" asp-action="MpesaPayment">STK Push (Lipa na M-Pesa Online)</a>, followed by transaction status query.</li>
+            <li><a asp-controller="Home" asp-action="C2BPayment">C2B payment simulation</a> for sandbox testing.</li>
+            <li><a asp-controller="Home" asp-action="DynamicQR">Dynamic QR generation</a> for Lipa na M-Pesa merchant flows.</li>
+        </ul>
+    </div>
+    <div class="col-md-6">
+        <h2>Webhook endpoints</h2>
+        <ul>
+            <li><code>/api/PaymentCallback/{requestId}/StkPushCallback</code></li>
+            <li><code>/api/PaymentCallback/c2b/validation</code></li>
+            <li><code>/api/PaymentCallback/c2b/confirmation</code></li>
+        </ul>
+        <p>Configure public HTTPS callback URLs in Daraja before registering C2B URLs.</p>
+    </div>
 </div>
