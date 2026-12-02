@@ -9,6 +9,19 @@ A .NET Standard M-PESA API Helper Library for .NET Developers.
 - [Mpesa Daraja Portal](https://developer.safaricom.co.ke/)
 - [Pull Transaction API](https://documenter.getpostman.com/view/1724456/SVtTy8sd#intro)
 
+## Sample payment flows
+
+The ASP.NET Core sample demonstrates the main Daraja sandbox payment lifecycle:
+
+- Auth token retrieval with the configured consumer key and secret.
+- Lipa na M-Pesa Online (STK Push), callback handling, and STK transaction status queries.
+- C2B URL registration, C2B payment simulation, validation, and confirmation webhooks.
+- Dynamic QR generation.
+
+The MAUI sample demonstrates STK Push and now includes a C2B sandbox simulation screen. Configure the sample values with your own Daraja application credentials and use public HTTPS callback URLs for webhook testing. Never commit live credentials; prefer ASP.NET Core user-secrets or environment variables.
+
+See the [Daraja API portal](https://developer.safaricom.co.ke/apis) for product enablement, sandbox credentials, callback requirements, and supported API products.
+
 ## Required API Products Need To be enabled by api support to your mpesa applications
 - Pull Transaction API
 - Dynamic Mpesa QR
