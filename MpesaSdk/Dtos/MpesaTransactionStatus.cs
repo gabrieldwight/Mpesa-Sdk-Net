@@ -41,9 +41,9 @@ namespace MpesaSdk.Dtos
         /// <summary>
         /// This is a global unique identifier for the transaction request returned by the API proxy upon successful request submission. If you don’t have the M-PESA transaction ID you can use this to query.
         /// </summary>
-        [JsonPropertyName("OriginatorConversationID")]
+        [JsonPropertyName("OriginalConversationID")]
 		[JsonInclude]
-		public string OriginatorConversationID { get; private set; }
+		public string OriginalConversationID { get; private set; }
 
         /// <summary>
         /// Organization/MSISDN receiving the transaction
@@ -141,7 +141,7 @@ namespace MpesaSdk.Dtos
         /// Use <c>Credentials.EncryptPassword</c> method available under MpesaLib.Helpers to encrypt the password.
         /// </param>
         /// <param name="transactionId">Unique identifier to identify a transaction on M-Pesa. e.g LKXXXX1234</param>
-        /// <param name="originatorConversationID">Unique identifier to identify without transaction ID. e.g AG_XXXXX_XXX</param>
+        /// <param name="originalConversationID">Unique identifier to identify without transaction ID. e.g AG_XXXXX_XXX</param>
         /// <param name="partyA">Organization/MSISDN receiving the transaction</param>
         /// <param name="identifierType">
         /// Type of organization receiving the transaction
@@ -155,13 +155,13 @@ namespace MpesaSdk.Dtos
         /// <param name="queueTimeoutUrl">The path that stores information of time out transaction. https://ip or domain:port/path</param>
         /// <param name="resultUrl">The path that stores information of transaction. https://ip or domain:port/path</param>
         /// <param name="occasion">Optional Parameter. (upto 100 characters)</param>
-        public MpesaTransactionStatus(string initiator, string securityCredential, string transactionId, string originatorConversationID, string partyA, string identifierType, string remarks, string queueTimeoutUrl, string resultUrl, string occasion)
+        public MpesaTransactionStatus(string initiator, string securityCredential, string transactionId, string originalConversationID, string partyA, string identifierType, string remarks, string queueTimeoutUrl, string resultUrl, string occasion)
         {
             Initiator = initiator;
             SecurityCredential = securityCredential;
             CommandID = Transaction_Type.TransactionStatusQuery;
             TransactionID = transactionId;
-            OriginatorConversationID = originatorConversationID;
+            OriginalConversationID = originalConversationID;
             PartyA = partyA;
             IdentifierType = identifierType;
             Remarks = remarks;
